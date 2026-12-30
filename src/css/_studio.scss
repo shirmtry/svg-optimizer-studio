@@ -1,0 +1,158 @@
+.studio-menu-note {
+  font: 12px/1.8 system-ui, sans-serif;
+  color: #b4b5cf;
+  padding: 14px 20px;
+  border-top: 1px solid #ffffff1a;
+  margin: 16px 0;
+}
+.studio-menu-note a {
+  color: #d9caff;
+  text-underline-offset: 3px;
+}
+.studio-menu-note strong {
+  color: white;
+  font-weight: 500;
+}
+.studio-batch-open {
+  color: #dfd7ff;
+}
+.studio-dialog {
+  font: 14px/1.65 system-ui, sans-serif;
+  width: min(760px, calc(100% - 28px));
+  max-height: 85dvh;
+  box-sizing: border-box;
+  overflow: auto;
+  color: #e7e4f4;
+  background: #22212d;
+  border: 1px solid #514768;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 20px 100px #0006;
+}
+.studio-dialog::backdrop {
+  background: #12101bd9;
+  backdrop-filter: blur(5px);
+}
+.studio-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.studio-dialog h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  color: #f2edf9;
+  margin: 4px 0 16px;
+}
+.studio-dialog .studio-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b99ced;
+  margin: 0 0 8px;
+}
+.studio-dialog p {
+  color: #b1abc2;
+  margin: 10px 0 22px;
+}
+.studio-dialog button {
+  border: 1px solid #5b4c78;
+  border-radius: 7px;
+  background: #393045;
+  color: #eee6ff;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+.studio-dialog button:hover {
+  background: #514161;
+}
+.studio-dialog button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.studio-dialog button:focus-visible {
+  outline: 2px solid #e4cfff;
+  outline-offset: 3px;
+}
+.studio-dialog .studio-close {
+  align-self: flex-start;
+  line-height: 1;
+  padding: 8px 12px;
+  font-size: 20px;
+}
+.studio-dialog .studio-primary {
+  background: #ae8fe6;
+  border-color: #ae8fe6;
+  color: #21172f;
+  font-weight: 650;
+}
+.studio-dialog .studio-primary:hover {
+  background: #c4a3fc;
+}
+.studio-dialog .batch-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.studio-dialog .batch-status {
+  padding: 14px;
+  background: #302939;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #d0c1e5;
+}
+.studio-dialog .batch-table-wrap {
+  max-height: 290px;
+  overflow: auto;
+  margin: 18px 0 8px;
+}
+.studio-dialog table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+}
+.studio-dialog th {
+  text-align: left;
+  color: #9e8db5;
+  font-weight: 500;
+  padding: 10px 8px;
+  border-bottom: 1px solid #45394f;
+}
+.studio-dialog td {
+  padding: 11px 8px;
+  border-bottom: 1px solid #36303f;
+  word-break: break-word;
+}
+.studio-dialog td:first-child {
+  max-width: 250px;
+}
+.studio-dialog .batch-note {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #948aab;
+  margin-bottom: 0;
+}
+@media (max-width: 600px) {
+  .studio-dialog {
+    padding: 22px 17px;
+    border-radius: 12px;
+  }
+  .studio-dialog h2 {
+    font-size: 23px;
+  }
+  .studio-dialog .batch-actions {
+    gap: 7px;
+  }
+  .studio-dialog button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .studio-dialog td,
+  .studio-dialog th {
+    padding: 9px 5px;
+    font-size: 10px;
+  }
+}

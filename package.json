@@ -14,10 +14,12 @@
   "homepage": "https://jakearchibald.github.io/svgomg/",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@rollup/plugin-commonjs": "^23.0.2",
     "@rollup/plugin-node-resolve": "^15.0.1",
     "@rollup/plugin-replace": "^5.0.1",
     "clean-css": "^5.3.1",
+    "fflate": "0.8.4",
     "gulp": "^4.0.2",
     "gulp-htmlmin": "^5.0.1",
     "gulp-if": "^3.0.0",
@@ -37,7 +39,8 @@
     "xo": "^0.52.4"
   },
   "scripts": {
-    "build": "gulp clean-build",
+    "build": "gulp clean-build && node scripts/licenses.cjs",
+    "test:e2e": "playwright test",
     "start": "sirv build --port 8080 --dev --no-clear",
     "dev": "gulp dev",
     "lint": "npm run lint:js && npm run lint:css",

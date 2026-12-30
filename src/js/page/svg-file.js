@@ -5,12 +5,12 @@ export default class SvgFile {
     this.text = text;
     this._compressedSize = null;
     this._url = null;
-    this.width = width;
-    this.height = height;
+    this.width = Number.isFinite(width) && width > 0 ? width : 300;
+    this.height = Number.isFinite(height) && height > 0 ? height : 150;
   }
 
   async size({ compress }) {
-    if (!compress) return this.text.length;
+    if (!compress) return new TextEncoder().encode(this.text).byteLength;
 
     if (!this._compressedSize) {
       this._compressedSize = gzip

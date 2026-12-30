@@ -84,7 +84,7 @@ export default class MainMenu {
 
   _onTextInputChange() {
     const value = this._pasteInput.value;
-    if (!value.includes('</svg>')) return;
+    if (!/<\/svg\s*>|<svg\b[^>]*\/\s*>/i.test(value)) return;
 
     this._pasteInput.value = '';
     this._pasteInput.blur();
@@ -106,8 +106,15 @@ export default class MainMenu {
 
   async _onFileInputChange() {
     const file = this._loadFileInput.files[0];
+    this._loadFileInput.value = '';
 
     if (!file) return;
+    if (!/\.svg$/i.test(file.name) || file.size > 4 * 1024 * 1024) {
+      this.emitter.emit('error', {
+        error: new Error('Chỉ nhận file .svg tối đa 4 MB.'),
+      });
+      return;
+    }
 
     this._loadFileBtn.append(this._spinner.container);
     this._spinner.show();

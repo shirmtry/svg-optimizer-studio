@@ -3,7 +3,7 @@
 import { idbKeyval as storage } from '../utils/storage.js';
 
 const version = SVGOMG_VERSION;
-const cachePrefix = 'svgomg-';
+const cachePrefix = 'svg-optimizer-studio-';
 const staticCacheName = `${cachePrefix}static-${version}`;
 const fontCacheName = `${cachePrefix}fonts`;
 const expectedCaches = new Set([staticCacheName, fontCacheName]);

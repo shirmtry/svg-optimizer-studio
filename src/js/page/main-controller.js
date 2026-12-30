@@ -16,6 +16,7 @@ import ResultsContainer from './ui/results-container.js';
 import ViewToggler from './ui/view-toggler.js';
 import ResultsCache from './results-cache.js';
 import MainUi from './ui/main-ui.js';
+import BatchOptimizer from './ui/batch-optimizer.js';
 
 const svgo = new Svgo();
 
@@ -30,6 +31,7 @@ export default class MainController {
     this._settingsUi = new Settings();
     this._mainMenuUi = new MainMenu();
     this._toastsUi = new Toasts();
+    this._batchUi = new BatchOptimizer(() => this._settingsUi.getSettings());
 
     const bgFillUi = new BgFillButton();
     const dropUi = new FileDrop();
@@ -72,14 +74,18 @@ export default class MainController {
           registration.addEventListener('updatefound', () =>
             this._onUpdateFound(registration),
           );
-        });
+        })
+        .catch(() => {});
     }
 
     // tell the user about the latest update
-    storage.get('last-seen-version').then((lastSeenVersion) => {
-      if (lastSeenVersion) changelogUi.showLogFrom(lastSeenVersion);
-      storage.set('last-seen-version', self.version);
-    });
+    storage
+      .get('last-seen-version')
+      .then((lastSeenVersion) => {
+        if (lastSeenVersion) changelogUi.showLogFrom(lastSeenVersion);
+        return storage.set('last-seen-version', self.version);
+      })
+      .catch(() => {});
 
     domReady.then(() => {
       const container = document.querySelector('.app-output');
@@ -223,6 +229,15 @@ export default class MainController {
   }
 
   async _onInputChange({ data, filename }) {
+    if (
+      typeof data !== 'string' ||
+      new TextEncoder().encode(data).byteLength > 4 * 1024 * 1024
+    ) {
+      this._mainMenuUi.stopSpinner();
+      this._handleError(new Error('Chỉ nhận SVG tối đa 4 MB.'));
+      return;
+    }
+
     const settings = this._settingsUi.getSettings();
     this._userHasInteracted = true;
 
@@ -250,14 +265,19 @@ export default class MainController {
   }
 
   async _loadSettings() {
-    const settings = await storage.get('settings');
-    if (settings) this._settingsUi.setSettings(settings);
+    try {
+      const settings = await storage.get('settings');
+      if (settings && settings.plugins && typeof settings.plugins === 'object')
+        this._settingsUi.setSettings(settings);
+    } catch {
+      /* Editing works without persistent storage. */
+    }
   }
 
   _saveSettings(settings) {
     // doesn't make sense to retain the "show original" option
     const { original, ...settingsToKeep } = settings;
-    storage.set('settings', settingsToKeep);
+    storage.set('settings', settingsToKeep).catch(() => {});
   }
 
   async _compressSvg(settings) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="utf-8">
     <title>{{ title }}</title>
@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="{{ iconPath }}">
     <link rel="icon" href="{{ iconPath }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="SVGOMG">
+    <meta name="application-name" content="SVG Optimizer Studio">
     <meta name="twitter:card" content="summary">
     <meta name="description" content="{{ description }}">
     <meta property="og:description" content="{{ description }}">
@@ -21,19 +21,7 @@
         location.protocol = 'https:';
       }
 
-      window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
-      ga('create', 'UA-58850134-1', 'auto');
-      ga('send', 'pageview');
-
       window.version = '{{SVGOMG_VERSION}}';
-
-      // Delay analytics until after the page has loaded, to avoid extending
-      // the browser spinner, and allow higher priority stuff through.
-      addEventListener('load', function() {
-        var script = document.createElement('script');
-        script.src = 'https://www.google-analytics.com/analytics.js';
-        document.head.appendChild(script);
-      });
     </script>
     <script src="js/page.js" defer></script>
     <style>{{headCSS|safe}}</style>
@@ -47,15 +35,15 @@
           <div class="app-title">
             {% include "partials/icons/logo.svg" %}
             <div class="title-text">
-              <h1>SVGOMG</h1>
-              <p>Powered by <a href="https://github.com/svg/svgo">SVGO v{{ SVGO_VERSION }}</a></p>
+              <h1>SVG Studio</h1>
+              <p>Tối ưu với <a href="https://github.com/svg/svgo">SVGO v{{ SVGO_VERSION }}</a></p>
             </div>
           </div>
           <ul>
             <li>
               <button class="load-file unbutton menu-item" type="button">
                 {% include "partials/icons/open.svg" %}
-                <span class="menu-item-text">Open SVG</span>
+                <span class="menu-item-text">Mở file SVG</span>
               </button>
               <input type="file" class="load-file-input" accept=".svg">
             </li>
@@ -63,24 +51,31 @@
               <label class="menu-input menu-item">
                 {% include "partials/icons/paste.svg" %}
                 <span class="input-area">
-                  <textarea class="paste-input"></textarea>
-                  <span class="label-txt">Paste markup</span>
+                  <textarea class="paste-input" aria-label="Dán mã SVG"></textarea>
+                  <span class="label-txt">Dán mã SVG</span>
                 </span>
               </label>
             </li>
             <li>
               <button class="load-demo unbutton menu-item" type="button">
                 {% include "partials/icons/demo.svg" %}
-                <span class="menu-item-text">Demo</span>
+                <span class="menu-item-text">Mở hình mẫu</span>
               </button>
             </li>
             <li>
-              <a href="https://github.com/jakearchibald/svgomg" class="menu-item">
+              <button class="studio-batch-open unbutton menu-item" type="button">
+                {% include "partials/icons/open.svg" %}
+                <span class="menu-item-text">Tối ưu nhiều file → ZIP</span>
+              </button>
+            </li>
+            <li>
+              <a href="https://github.com/shirmtry/svg-optimizer-studio" class="menu-item" target="_blank" rel="noopener">
                 {% include "partials/icons/contribute.svg" %}
-                <span class="menu-item-text">Contribute</span>
+                <span class="menu-item-text">Mã nguồn public ↗</span>
               </a>
             </li>
           </ul>
+          <div class="studio-menu-note"><strong>Nhẹ hơn. Vẫn sắc nét.</strong><br>Xử lý ngay trên thiết bị, không tải file lên máy chủ. Bản mở rộng từ <a href="https://github.com/jakearchibald/svgomg" target="_blank" rel="noopener">SVGOMG của Jake Archibald</a> · MIT.</div>
           <div class="menu-extra"></div>
         </nav>
       </div>
@@ -94,12 +89,12 @@
           <label class="material-tab">
             <input type="radio" name="output" value="image" checked>
             <span class="selected"></span>
-            Image
+            Hình ảnh
           </label>
           <label class="material-tab">
             <input type="radio" name="output" value="code">
             <span class="selected"></span>
-            Markup
+            Mã SVG
           </label>
         </form>
       </div>
@@ -114,38 +109,38 @@
           <div class="results-container-mobile"></div>
           <div class="settings-scroller">
             <section class="global">
-              <h1 class="settings-sub-heading">Global settings</h1>
+              <h1 class="settings-sub-heading">Thiết lập chung</h1>
               <label class="setting-item-toggle">
                 <input type="checkbox" name="original">
                 {% include "partials/material-switch.html" %}
-                Show original
+                Xem bản gốc
               </label>
               <label class="setting-item-toggle">
                 <input type="checkbox" name="gzip" checked>
                 {% include "partials/material-switch.html" %}
-                Compare gzipped
+                So sánh sau gzip
               </label>
               <label class="setting-item-toggle">
                 <input type="checkbox" name="pretty">
                 {% include "partials/material-switch.html" %}
-                Prettify markup
+                Định dạng mã dễ đọc
               </label>
               <label class="setting-item-toggle">
                 <input type="checkbox" name="multipass">
                 {% include "partials/material-switch.html" %}
-                Multipass
+                Tối ưu nhiều lượt
               </label>
               <label class="setting-item-range">
-                <span class="label-text">Number precision</span>
+                <span class="label-text">Độ chính xác tọa độ</span>
                 <input type="range" min="0" max="8" step="1" value="3" name="floatPrecision">
               </label>
               <label class="setting-item-range">
-                <span class="label-text">Transform precision</span>
+                <span class="label-text">Độ chính xác biến đổi</span>
                 <input type="range" min="0" max="8" step="1" value="5" name="transformPrecision">
               </label>
             </section>
             <section class="plugins">
-              <h1 class="settings-sub-heading">Features</h1>
+              <h1 class="settings-sub-heading">Bộ tối ưu SVGO</h1>
               {% for plugin in plugins %}
                 <label class="setting-item-toggle">
                   <input type="checkbox"
@@ -157,7 +152,7 @@
               {% endfor %}
             </section>
             <div class="setting-reset-row">
-              <button class="unbutton setting-reset" type="button">Reset all</button>
+              <button class="unbutton setting-reset" type="button">Đặt lại tất cả</button>
             </div>
           </div>
         </div>
@@ -178,15 +173,22 @@
             </div>
           </div>
         </div>
-        <p>Sorry, wasn't ready…</p>
+        <p>Đang chuẩn bị không gian tối ưu…</p>
       </div>
       <script>
         document.querySelector('.preloader').addEventListener('click', function() {
-          // track it
-          ga('send', 'event', 'preloader', 'clicked');
           this.className = 'preloader active';
         });
       </script>
     </div>
+    <dialog id="batch-dialog" class="studio-dialog" aria-labelledby="batch-title">
+      <header><div><div class="studio-eyebrow">ÍT DUNG LƯỢNG HƠN, NHIỀU KHẢ NĂNG HƠN</div><h2 id="batch-title">Cả thư mục. Một lần tối ưu.</h2></div><button id="batch-close" class="studio-close" aria-label="Đóng xử lý hàng loạt">×</button></header>
+      <p>Chọn nhiều SVG, áp dụng thiết lập hiện tại và mang tất cả về trong một file ZIP.</p>
+      <input id="batch-input" type="file" accept=".svg,image/svg+xml" multiple hidden>
+      <div class="batch-actions"><button id="batch-pick">＋ Chọn các file SVG</button><button id="batch-run" class="studio-primary" disabled>Bắt đầu tối ưu</button><button id="batch-download" disabled>↓ Tải ZIP</button></div>
+      <div id="batch-status" class="batch-status" role="status" aria-live="polite">Tối đa 50 file · 4 MB mỗi file · 20 MB mỗi lần.</div>
+      <div class="batch-table-wrap"><table><thead><tr><th>Tệp SVG</th><th>Dung lượng</th><th>Kết quả</th></tr></thead><tbody id="batch-list"></tbody></table></div>
+      <p class="batch-note">Toàn bộ xử lý diễn ra trên trình duyệt. Nếu bản tối ưu lớn hơn, file gốc được giữ trong ZIP. File lỗi được bỏ qua và ghi rõ trong bảng kết quả. Phần trăm tính trên byte UTF-8, trước khi nén ZIP.</p>
+    </dialog>
   </body>
 </html>

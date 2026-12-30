@@ -7,7 +7,7 @@ export default class SvgOutput {
     this.container = strToEl(
       '<div class="svg-output">' +
         '<div class="svg-container">' +
-          '<iframe class="svg-frame" sandbox="allow-scripts" scrolling="no" title="Loaded SVG file"></iframe>' +
+          '<img class="svg-frame" alt="Bản xem trước SVG" draggable="false" referrerpolicy="no-referrer">' +
         '</div>' +
       '</div>'
     );

@@ -5,7 +5,7 @@ export const idbKeyval = (() => {
     if (dbInstance) return dbInstance;
 
     dbInstance = new Promise((resolve, reject) => {
-      const openreq = indexedDB.open('svgo-keyval', 1);
+      const openreq = indexedDB.open('svg-optimizer-studio-keyval', 1);
 
       openreq.onerror = () => {
         reject(openreq.error);

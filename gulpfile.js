@@ -111,9 +111,10 @@ async function html() {
         headCSS,
         SVGOMG_VERSION: changelog[0].version,
         SVGO_VERSION,
-        liveBaseUrl: 'https://jakearchibald.github.io/svgomg/',
-        title: `SVGOMG - SVGO's Missing GUI for minifying SVGs`,
-        description: 'Easy & visual compression of SVG images.',
+        liveBaseUrl: 'https://shirmtry.github.io/svg-optimizer-studio/',
+        title: 'SVG Optimizer Studio — Nhẹ hơn, vẫn sắc nét',
+        description:
+          'Tối ưu và so sánh SVG trên trình duyệt, xử lý hàng loạt, xuất ZIP. Dựa trên SVGOMG và SVGO.',
         iconPath: 'imgs/icon.png',
       }),
     )
